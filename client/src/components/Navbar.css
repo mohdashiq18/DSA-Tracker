@@ -1,0 +1,290 @@
+/* Floating Navbar Container */
+.navbar-container {
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 0 1rem;
+}
+
+.navbar-floating {
+    background: #000000;
+    color: white;
+    width: 100%;
+    max-width: 1200px;
+    /* Match container width */
+    height: 64px;
+    border-radius: 9999px;
+    /* Pill shape */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Brand / Logo */
+.navbar-brand a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-logo {
+    background: linear-gradient(135deg, #b721ff 0%, #21d4fd 100%);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: white;
+}
+
+.brand-text {
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+}
+
+/* Center Navigation Pill */
+.navbar-center {
+    background: #1a1a1a;
+    padding: 0.3rem 0.4rem;
+    border-radius: 9999px;
+    display: flex;
+    gap: 0.25rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #a0a0a0;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+.nav-link.active {
+    background: #2a2a2a;
+    color: white;
+}
+
+/* Right Actions */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.divider {
+    width: 1px;
+    height: 24px;
+    background: #333;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 2px solid #000;
+    box-shadow: 0 0 0 2px #333;
+    transition: transform 0.2s;
+}
+
+
+/* Profile Dropdown */
+.profile-dropdown-container {
+    position: relative;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    /* Increase hit area for hover */
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1001;
+}
+
+.profile-dropdown-container:hover .profile-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+}
+
+.dropdown-label {
+    font-size: 0.7rem;
+    color: #718096;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.dropdown-username {
+    font-size: 0.95rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: #333;
+    margin: 0.5rem 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0.5rem;
+    color: #cbd5e0;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.15s;
+}
+
+.logout-btn {
+    color: #fc8181;
+    /* Reddish for logout */
+}
+
+.logout-btn:hover {
+    background: rgba(252, 129, 129, 0.1);
+    color: #feb2b2;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Mobile Menu Dropdown */
+.mobile-menu {
+    border-top: 1px solid #333;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    animation: slideDown 0.2s ease-out;
+}
+
+.mobile-nav-link {
+    text-decoration: none;
+    color: #a0a0a0;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.mobile-nav-link.active,
+.mobile-nav-link:hover {
+    background: #2a2a2a;
+    color: white;
+}
+
+.mobile-divider {
+    height: 1px;
+    background: #333;
+    margin: 0.5rem 0;
+}
+
+.mobile-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    justify-content: center;
+}
+
+.mobile-username {
+    color: white;
+    font-weight: 600;
+}
+
+.mobile-logout-btn {
+    background: rgba(252, 129, 129, 0.1);
+    color: #fc8181;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+    .navbar-floating {
+        flex-direction: column;
+        height: auto;
+        padding: 0.75rem 1.5rem;
+        border-radius: 24px;
+        /* Less rounded on mobile when expanded */
+    }
+
+    .desktop-only {
+        display: none !important;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+}

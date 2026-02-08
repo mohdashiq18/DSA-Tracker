@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-out {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --primary: 63 81 181;
+    /* Indigo 600 */
+    --primary-dark: 48 63 159;
+    --secondary: 100 116 139;
+    /* Slate 500 */
+    --accent: 79 70 229;
+    /* Indigo 600 */
+    --background: 248 250 252;
+    /* Slate 50 */
+    --card: 255 255 255;
+    --sidebar: 15 23 42;
+    /* Slate 900 */
+    --sidebar-text: 148 163 184;
+    /* Slate 400 */
+    --sidebar-hover: 30 41 59;
+    /* Slate 800 */
+    --text-main: 15 23 42;
+    /* Slate 900 */
+    --text-muted: 100 116 139;
+    /* Slate 500 */
+  }
+
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--text-main));
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@utility btn-premium {
+  @apply px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 whitespace-nowrap;
+}
+
+@utility btn-primary {
+  @apply btn-premium bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:from-indigo-700 hover:to-violet-700 border-none;
+}
+
+@utility card-premium {
+  @apply bg-white rounded-2xl shadow-sm border border-slate-100 p-6 transition-all duration-300 hover:shadow-md;
+}
+
+@utility nav-link-premium {
+  @apply flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-300 text-slate-400 hover:text-white hover:bg-slate-800/50 font-medium group;
+}
+
+@utility nav-link-active {
+  @apply bg-indigo-500/10 text-indigo-400 border-l-4 border-indigo-500 rounded-l-none font-semibold shadow-sm shadow-indigo-500/5;
+}
+
+/* Custom scrollbar for premium look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
